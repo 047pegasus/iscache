@@ -1,0 +1,16 @@
+.shuffle-parent {
+  display: block;
+  white-space: normal;
+  word-wrap: break-word;
+  line-height: 1.04;
+  opacity: 0;
+  transition: none;
+}
+.shuffle-parent.is-ready {
+  opacity: 1;
+}
+.shuffle-char {
+  line-height: inherit;
+  display: inline-block;
+  text-align: center;
+}

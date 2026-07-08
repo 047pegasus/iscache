@@ -1,0 +1,22 @@
+# Include documentation
+include README.md
+include LICENSE
+include DISTRIBUTION.md
+
+# Include package data
+recursive-include iscache *.py
+
+# Include tests
+recursive-include tests *.py
+
+# Exclude unnecessary files
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude *$py.class
+global-exclude .DS_Store
+prune .hypothesis
+prune .pytest_cache
+prune .kiro
+prune venv
+prune *.egg-info
+exclude .gitignore

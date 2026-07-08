@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { background: #0a0a0a; color: #fff; font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+::selection { background: rgba(62,207,142,0.15); color: #3ECF8E; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.85)} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes star-spin { to { transform: rotate(360deg); } }
+@property --beam-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes beam-rot { to { --beam-angle: 360deg; } }
+.glow-card { position: relative; overflow: hidden; }
+.glow-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(240px circle at var(--gx,-999px) var(--gy,-999px), rgba(62,207,142,0.08), transparent 70%);
+  pointer-events: none; z-index: 0; border-radius: inherit;
+}
+.glow-card > * { position: relative; z-index: 1; }
+.star-border-wrap { position: relative; display: inline-flex; border-radius: 8px; overflow: hidden; }
+.star-border-track {
+  position: absolute; inset: 0; border-radius: 8px; padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 210deg, #3ECF8E 240deg, transparent 270deg, transparent 360deg);
+  animation: star-spin 3s linear infinite;
+}
+.beam-border { position: relative; border-radius: 10px; }
+.beam-border::before {
+  content: ''; position: absolute; inset: -1px; border-radius: 11px;
+  background: conic-gradient(from var(--beam-angle), transparent 0%, #3ECF8E 10%, transparent 20%);
+  animation: beam-rot 3s linear infinite; z-index: -1;
+}
